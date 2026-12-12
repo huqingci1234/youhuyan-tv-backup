@@ -11,8 +11,21 @@ android {
         applicationId = "com.youhuyan.tv"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
+    }
+    flavorDimensions += "device"
+    productFlavors {
+        create("mobile") {
+            dimension = "device"
+            applicationId = "com.youhuyan.tv"
+            versionNameSuffix = "-mobile"
+        }
+        create("tv") {
+            dimension = "device"
+            applicationId = "com.youhuyan.tv.tv"
+            versionNameSuffix = "-tv"
+        }
     }
     buildFeatures { compose = true }
     compileOptions {

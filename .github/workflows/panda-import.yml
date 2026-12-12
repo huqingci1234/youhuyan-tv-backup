@@ -13,22 +13,23 @@ concurrency:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: Checkout existing project (kept untouched)
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      - name: Clone PandaTv release
+      - name: Clone PandaTv release (complete Git history)
         run: |
-          git clone --depth 1 --branch v1.2.10 https://github.com/7788dev/PandaTv.git PandaTv
+          git clone --branch v1.2.10 https://github.com/7788dev/PandaTv.git PandaTv
+          git -C PandaTv rev-parse HEAD
 
       - name: Push source to a separate import branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git -C PandaTv push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/panda-v1.2.10-import
+          git -C PandaTv -c pack.threads=1 push --no-thin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/panda-v1.2.10-import
 
       - name: Verify imported branch
         run: |

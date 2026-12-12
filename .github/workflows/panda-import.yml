@@ -1,0 +1,35 @@
+name: Import PandaTv v1.2.10
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: panda-v1.2.10-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout existing project (kept untouched)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Clone PandaTv release
+        run: |
+          git clone --depth 1 --branch v1.2.10 https://github.com/7788dev/PandaTv.git PandaTv
+
+      - name: Push source to a separate import branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git -C PandaTv push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/panda-v1.2.10-import
+
+      - name: Verify imported branch
+        run: |
+          git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/panda-v1.2.10-import

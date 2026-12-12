@@ -4,4 +4,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "YouHuYanTV"
-include(":app")
+include(":app", ":desktop")

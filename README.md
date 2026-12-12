@@ -8,10 +8,11 @@
 
 ## 目标平台
 
-- Android 手机 / 平板
-- Android TV
-- Windows / macOS / Linux
-- iPhone / iPad（需满足 Apple 开发、签名和分发要求）
+- Android 手机 / 平板（独立 APK 变体）
+- Android TV（独立 Leanback APK 变体）
+- Windows（Compose Desktop / MSI 安装包）
+
+macOS、Linux、iPhone / iPad 暂不纳入本阶段交付。
 
 ## 核心原则
 

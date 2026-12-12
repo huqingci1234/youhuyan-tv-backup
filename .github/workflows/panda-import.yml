@@ -20,12 +20,22 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Clone PandaTv release (complete Git history)
+      - name: Clone PandaTv release
         run: |
           git clone --branch v1.2.10 https://github.com/7788dev/PandaTv.git PandaTv
           git -C PandaTv rev-parse HEAD
 
-      - name: Push source to a separate import branch
+      - name: Create clean source snapshot (exclude upstream GitHub workflows)
+        run: |
+          cd PandaTv
+          git switch --orphan youhuyan-import-snapshot
+          git rm -r --cached --ignore-unmatch .
+          rm -rf .github/workflows
+          git add -A
+          git -c user.name="GitHub Actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Import PandaTv v1.2.10 source for Youhuyan customization"
+          git status --short
+
+      - name: Push source snapshot to a separate import branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
